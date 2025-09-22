@@ -7,7 +7,10 @@ st.set_page_config(page_title="MindMitra Chatbot", page_icon="💬")
 
 st.title("💬 Mental Health Chatbot")
 
-# --- Ask for user_id first ---
+# --- Allowed User IDs ---
+ALLOWED_USERS = ["test", "Rohit", "rani",'admin']  # <-- Add allowed IDs here
+
+# --- Initialize session state ---
 if "user_id" not in st.session_state:
     st.session_state.user_id = None
 if "messages" not in st.session_state:
@@ -26,9 +29,13 @@ def load_history(user_id: str):
 if st.session_state.user_id is None:
     user_id = st.text_input("Enter your User ID to start chatting:")
     if st.button("Start Chat") and user_id.strip():
-        st.session_state.user_id = user_id.strip()
-        load_history(st.session_state.user_id)
-        st.rerun()  # reload the app with user_id
+        user_id = user_id.strip()
+        if user_id not in ALLOWED_USERS:
+            st.error("🚫 Access denied. You are not allowed to use this chatbot.")
+        else:
+            st.session_state.user_id = user_id
+            load_history(st.session_state.user_id)
+            st.rerun()  # reload the app with user_id
 else:
     # --- Step 2: Chat screen ---
     st.write(f"👤 Logged in as: `{st.session_state.user_id}`")
