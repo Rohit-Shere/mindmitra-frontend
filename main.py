@@ -8,7 +8,7 @@ st.set_page_config(page_title="MindMitra Chatbot", page_icon="💬")
 st.title("💬 Mental Health Chatbot")
 
 # --- Allowed User IDs ---
-ALLOWED_USERS = ["test", "Rohit", "rani",'admin']  # <-- Add allowed IDs here
+ALLOWED_USERS = ["test", "Rohit", "rani",'admin','sn202']  # <-- Add allowed IDs here
 
 # --- Initialize session state ---
 if "user_id" not in st.session_state:
